@@ -170,7 +170,7 @@ def post_trip_log(trip_data: TripLogSchema = Depends()):
         
         
         # --- LOCAL RECORDS APPEND --- #
-        log.append({"date": current_date, "location": trip_data.location, "message": trip_data.message, "members": members, "member_emails": member_emails})
+        log.append({"date": current_date, "location": trip_data.location, "message": trip_data.message, "member_names": members, "member_emails": member_emails})
         master_data = sheets.get_local_cache()
         master_data["Trip Log 4"] = log
         sheets.save_local_cache(master_data, sheets.get_local_timestamp())
